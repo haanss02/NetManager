@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>NetManager | Gestión de infraestructura de red</title>
+<meta name="theme-color" content="#102f4a"><meta name="description" content="Plataforma de gestión, inventario y supervisión de infraestructura de red.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div id="app">
+  <section id="loginView" class="login-wrap">
+    <form id="loginForm" class="login-card">
+      <div class="brand"><span class="brand-icon">NM</span><span>NetManager</span></div>
+      <p class="muted">Sistema de administración y supervisión de red</p>
+      <h1>Iniciar sesión</h1>
+      <label>Nombre de usuario<input name="nombre_usuario" autocomplete="username" required ></label>
+      <label>Contraseña<input name="password" type="password" autocomplete="current-password" required></label>
+      <button class="primary full" type="submit">Ingresar</button><p id="loginMessage" class="message" role="alert"></p>
+      <small class="login-note">Acceso exclusivo para personal autorizado. Solicita tus credenciales al administrador del sistema.</small>
+    </form>
+  </section>
+  <div id="appView" class="hidden">
+    <aside class="sidebar"><div class="brand"><span class="brand-icon">NM</span><span>NetManager</span></div><p class="side-label">MENÚ PRINCIPAL</p>
+      <nav id="moduleNav" class="module-nav">
+        <button class="nav active" data-module="equipos">▦　Inventario de equipos</button>
+        <button class="nav" data-module="dashboard">▤　Panel general</button>
+        <button class="nav" data-module="redes">⌁　Redes y grupos</button>
+        <button class="nav" data-module="puertos">⇄　Puertos y conexiones</button>
+        <button class="nav" data-module="configuraciones-revision">◷　Configuración de monitoreo</button>
+        <button class="nav" data-module="resultados-revision">◉　Resultados de supervisión</button>
+        <button class="nav" data-module="avisos">⚑　Avisos</button>
+        <button class="nav" data-module="problemas">⚒　Problemas y reparaciones</button>
+        <button class="nav" data-module="reportes">▥　Reportes</button>
+        <button class="nav admin-only" data-module="auditoria">▤　Auditoría</button>
+      </nav><div class="side-foot"><div id="userInfo"></div><button id="logoutBtn" class="logout">Cerrar sesión</button></div></aside>
+    <main class="main"><header class="topbar"><div><p class="eyebrow">GESTIÓN DE INFRAESTRUCTURA</p><h1>Inventario de equipos</h1><p class="muted">Consulta, registra y administra los dispositivos de red.</p></div><span id="roleBadge" class="role-badge"></span></header>
+      <section class="metrics"><article><span>Equipos en inventario</span><strong id="totalMetric">—</strong></article><article><span>Activos</span><strong id="activeMetric">—</strong></article><article><span>En mantenimiento</span><strong id="maintenanceMetric">—</strong></article></section>
+      <section class="panel"><div class="panel-head"><div><h2>Dispositivos</h2><p class="muted">Busca y filtra los dispositivos registrados en la infraestructura.</p></div><button id="newBtn" class="primary">＋ Nuevo equipo</button></div>
+        <div class="filters"><input id="filterName" placeholder="Buscar por nombre"><select id="filterType"><option value="">Todos los tipos</option><option value="router">Router</option><option value="switch">Switch</option><option value="firewall">Firewall</option><option value="servidor">Servidor</option><option value="servidor_fisico">Servidor físico</option><option value="servidor_virtual">Servidor virtual</option><option value="pc_escritorio">PC de escritorio</option><option value="laptop">Laptop</option><option value="impresora">Impresora</option><option value="punto_acceso_wifi">Punto de acceso Wi-Fi</option><option value="camara_ip">Cámara IP</option><option value="nvr">NVR</option></select><select id="filterState"><option value="">Todos los estados</option><option value="activo">Activo</option><option value="inactivo">Inactivo</option><option value="en_mantenimiento">En mantenimiento</option><option value="dado_de_baja">Dado de baja</option></select><button id="filterBtn" class="secondary">Filtrar</button></div>
+        <div class="table-wrap"><table><thead><tr><th>Equipo</th><th>Tipo</th><th>Dirección IP</th><th>Dirección MAC</th><th>Red</th><th>Grupo</th><th>Estado</th><th>Acciones</th></tr></thead><tbody id="equipmentRows"><tr><td colspan="8" class="table-state">Cargando inventario…</td></tr></tbody></table></div>
+        <div class="pagination"><span id="pageInfo"></span><div><button id="prevBtn" class="secondary">Anterior</button><button id="nextBtn" class="secondary">Siguiente</button></div></div>
+      </section><p id="globalMessage" class="message" role="status"></p>
+            <section id="moduleView" class="panel hidden">
+        <div class="panel-head">
+          <div>
+            <h2 id="moduleTitle">Módulo</h2>
+            <p id="moduleDescription" class="muted"></p>
+          </div>
+          <div>
+            <button id="moduleCreate" class="primary">＋ Nuevo</button>
+            <button id="moduleRefresh" class="secondary">Actualizar</button>
+          </div>
+        </div>
+
+        <div id="moduleActions" class="module-actions"></div>
+        <p id="moduleMessage" class="message" role="status"></p>
+
+        <div class="table-wrap">
+          <table>
+            <thead id="moduleHead"></thead>
+            <tbody id="moduleRows"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+</div>
+<dialog id="equipmentDialog"><form id="equipmentForm" method="dialog"><div class="dialog-head"><div><p class="eyebrow">DATOS DEL EQUIPO</p><h2 id="dialogTitle">Registrar equipo</h2></div><button type="button" id="closeDialog" class="icon-btn">×</button></div><input type="hidden" name="id">
+<div class="form-grid"><label>Nombre *<input name="nombre" maxlength="100" required></label><label>Tipo *<select name="tipo" required><option value="">Seleccionar</option><option value="router">Router</option><option value="switch">Switch</option><option value="firewall">Firewall</option><option value="servidor">Servidor</option><option value="servidor_fisico">Servidor físico</option><option value="servidor_virtual">Servidor virtual</option><option value="pc_escritorio">PC de escritorio</option><option value="laptop">Laptop</option><option value="impresora">Impresora</option><option value="punto_acceso_wifi">Punto de acceso Wi-Fi</option><option value="camara_ip">Cámara IP</option><option value="nvr">NVR</option></select></label><label>Dirección IPv4 *<input name="direccion_ip" placeholder="192.168.1.10" required></label><label>Dirección MAC<input name="direccion_mac" placeholder="AA:BB:CC:DD:EE:FF" maxlength="17"></label><label>Marca *<input name="marca" required></label><label>Modelo *<input name="modelo" required></label><label>Número de serie<input name="numero_serie"></label><label>Ubicación *<input name="ubicacion" required></label><label>Estado *<select name="estado" required><option value="activo">Activo</option><option value="inactivo">Inactivo</option><option value="en_mantenimiento">En mantenimiento</option><option value="dado_de_baja">Dado de baja</option></select></label><label>Red *<select name="red_id" id="networkSelect" required></select></label><label>Grupo *<select name="grupo_id" id="groupSelect" required></select></label></div>
+<p class="hint">Los campos marcados con * son obligatorios.</p><p id="formMessage" class="message" role="alert"></p><div class="dialog-actions"><button type="button" id="cancelDialog" class="secondary">Cancelar</button><button type="submit" class="primary">Guardar equipo</button></div></form></dialog>
+<script src="config.js"></script><script src="app.js"></script>
+</body></html>

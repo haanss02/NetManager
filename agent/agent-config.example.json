@@ -1,0 +1,5 @@
+{
+  "api_url": "https://TU-DOMINIO-AWS/api/agent",
+  "agent_api_key": "CAMBIAR_POR_LA_MISMA_CLAVE_AGENTE_DEL_SERVIDOR",
+  "poll_seconds": 30
+}

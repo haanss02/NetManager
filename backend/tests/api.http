@@ -1,0 +1,107 @@
+﻿# Sustituya los tres valores CAMBIAR_LOCALMENTE_* por credenciales creadas en su entorno local.
+# No guarde contraseÃ±as reales en este archivo ni las suba a GitHub.
+@baseUrl = http://localhost:4000/api
+@adminUser = admin
+@adminPass = REEMPLAZAR_LOCALMENTE
+@techUser = tecnico1
+@techPass = REEMPLAZAR_LOCALMENTE
+@respUser = responsable
+@respPass = REEMPLAZAR_LOCALMENTE
+
+### Health
+GET {{baseUrl}}/health
+
+### Login administrador
+# @name loginAdmin
+POST {{baseUrl}}/auth/login
+Content-Type: application/json
+
+{"nombre_usuario":"{{adminUser}}","password":"{{adminPass}}"}
+
+### Login tÃ©cnico
+# @name loginTech
+POST {{baseUrl}}/auth/login
+Content-Type: application/json
+
+{"nombre_usuario":"{{techUser}}","password":"{{techPass}}"}
+
+### Login responsable
+# @name loginResp
+POST {{baseUrl}}/auth/login
+Content-Type: application/json
+
+{"nombre_usuario":"{{respUser}}","password":"{{respPass}}"}
+
+### Perfil autenticado
+GET {{baseUrl}}/auth/me
+Authorization: Bearer {{loginAdmin.response.body.$.datos.token}}
+
+### Listar equipos (todos los roles)
+GET {{baseUrl}}/equipos?pagina=1&limite=10
+Authorization: Bearer {{loginAdmin.response.body.$.datos.token}}
+
+### Filtro por tipo y estado
+GET {{baseUrl}}/equipos?tipo=switch&estado=activo
+Authorization: Bearer {{loginTech.response.body.$.datos.token}}
+
+### Registrar equipo vÃ¡lido (solo administrador) â€” RF-01
+POST {{baseUrl}}/equipos
+Authorization: Bearer {{loginAdmin.response.body.$.datos.token}}
+Content-Type: application/json
+
+{
+  "nombre":"AP-WIFI-LAB14-01","tipo":"punto_acceso_wifi","direccion_ip":"192.168.50.30",
+  "marca":"Ubiquiti","modelo":"UniFi 6 Pro","numero_serie":"LAB14-AP-030",
+  "ubicacion":"Edificio Central - Piso 2","estado":"activo","red_id":5,"grupo_id":5
+}
+
+### Rechazar IP duplicada â€” RF-02 / 409
+POST {{baseUrl}}/equipos
+Authorization: Bearer {{loginAdmin.response.body.$.datos.token}}
+Content-Type: application/json
+
+{"nombre":"AP-DUPLICADO","tipo":"punto_acceso_wifi","direccion_ip":"192.168.50.11","marca":"Ubiquiti","modelo":"UniFi","ubicacion":"Piso 2","estado":"activo","red_id":5,"grupo_id":5}
+
+### Rechazar IP fuera de la subred â€” RF-02 / 409
+POST {{baseUrl}}/equipos
+Authorization: Bearer {{loginAdmin.response.body.$.datos.token}}
+Content-Type: application/json
+
+{"nombre":"AP-FUERA-RED","tipo":"punto_acceso_wifi","direccion_ip":"192.168.20.30","marca":"Ubiquiti","modelo":"UniFi","ubicacion":"Piso 2","estado":"activo","red_id":5,"grupo_id":5}
+
+### Rechazar campo obligatorio faltante â€” RF-01 / 400
+POST {{baseUrl}}/equipos
+Authorization: Bearer {{loginAdmin.response.body.$.datos.token}}
+Content-Type: application/json
+
+{"nombre":"AP-INCOMPLETO","tipo":"punto_acceso_wifi","direccion_ip":"192.168.50.31"}
+
+### TÃ©cnico no puede registrar equipos â€” RNF-21/22 / 403
+POST {{baseUrl}}/equipos
+Authorization: Bearer {{loginTech.response.body.$.datos.token}}
+Content-Type: application/json
+
+{"nombre":"AP-TECNICO","tipo":"punto_acceso_wifi","direccion_ip":"192.168.50.32","marca":"Ubiquiti","modelo":"UniFi","ubicacion":"Piso 2","estado":"activo","red_id":5,"grupo_id":5}
+
+### Responsable no puede modificar equipos â€” RNF-21/22 / 403
+PUT {{baseUrl}}/equipos/1
+Authorization: Bearer {{loginResp.response.body.$.datos.token}}
+Content-Type: application/json
+
+{"nombre":"RTR-CORE-01","tipo":"router","direccion_ip":"192.168.20.1","marca":"Cisco","modelo":"ISR 4331","numero_serie":"SN-CIS-4331-001","ubicacion":"Data Center","estado":"activo","red_id":2,"grupo_id":1}
+
+### Acceso sin token â€” 401
+GET {{baseUrl}}/equipos
+
+### Token alterado â€” 401 (reemplace un carÃ¡cter del token)
+GET {{baseUrl}}/equipos
+Authorization: Bearer TOKEN_ALTERADO
+
+### AuditorÃ­a â€” solo administrador (la tabla no se expone a tÃ©cnicos ni responsables)
+GET {{baseUrl}}/auditoria
+Authorization: Bearer {{loginAdmin.response.body.$.datos.token}}
+
+### Logout administrador â€” invalida el jti del token
+POST {{baseUrl}}/auth/logout
+Authorization: Bearer {{loginAdmin.response.body.$.datos.token}}
+

@@ -1,0 +1,13 @@
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const {isIPv4,validateEquipo}=require('../src/utils/validation');
+const valid={nombre:'AP-WIFI-PISO2',tipo:'punto_acceso_wifi',direccion_ip:'192.168.50.12',marca:'Ubiquiti',modelo:'UniFi 6 Pro',numero_serie:'SN-TEST-01',ubicacion:'Piso 2',estado:'activo',red_id:5,grupo_id:5};
+test('acepta una dirección IPv4 válida',()=>assert.equal(isIPv4('192.168.1.1'),true));
+test('rechaza una dirección IPv4 fuera de rango',()=>assert.equal(isIPv4('192.168.1.300'),false));
+test('RF-01: acepta equipo con los campos requeridos',()=>assert.deepEqual(validateEquipo(valid),[]));
+test('RF-01/RNF-07: rechaza campos obligatorios ausentes',()=>assert.ok(validateEquipo({...valid,nombre:''}).some(e=>e.campo==='nombre')));
+test('RF-02: acepta tipos ampliados de dispositivos',()=>{for(const tipo of ['firewall','pc_escritorio','laptop','impresora','camara_ip','nvr','servidor_fisico','servidor_virtual']) assert.deepEqual(validateEquipo({...valid,tipo}),[]);});
+test('RF-02: rechaza tipo no permitido',()=>assert.ok(validateEquipo({...valid,tipo:'telefono_personal'}).some(e=>e.campo==='tipo')));
+test('RF-02: acepta y valida dirección MAC',()=>{assert.deepEqual(validateEquipo({...valid,direccion_mac:'AA:BB:CC:DD:EE:FF'}),[]);assert.ok(validateEquipo({...valid,direccion_mac:'MAC-INVALIDA'}).some(e=>e.campo==='direccion_mac'));});
+test('RF-02: rechaza IPv4 inválida',()=>assert.ok(validateEquipo({...valid,direccion_ip:'300.1.1.1'}).some(e=>e.campo==='direccion_ip')));
+test('RF-02: rechaza identificadores de red no positivos',()=>assert.ok(validateEquipo({...valid,red_id:0}).some(e=>e.campo==='red_id')));

@@ -1,0 +1,694 @@
+{
+  "equipos": [
+    {
+      "id": "1",
+      "nombre": "RTR-CORE-01",
+      "tipo": "router",
+      "direccion_ip": "192.168.20.1",
+      "marca": "Cisco",
+      "modelo": "ISR 4331",
+      "numero_serie": "SN-CIS-4331-001",
+      "ubicacion": "Data Center - Rack A1 - U40",
+      "estado": "activo",
+      "red_id": 2,
+      "grupo_id": 1,
+      "fecha_creacion": "2026-01-10T08:00:00Z",
+      "fecha_baja": null
+    },
+    {
+      "id": "2",
+      "nombre": "SW-DIST-01",
+      "tipo": "switch",
+      "direccion_ip": "192.168.20.2",
+      "marca": "Cisco",
+      "modelo": "Catalyst 9300",
+      "numero_serie": "SN-CIS-9300-002",
+      "ubicacion": "Data Center - Rack A2 - U38",
+      "estado": "activo",
+      "red_id": 2,
+      "grupo_id": 1,
+      "fecha_creacion": "2026-01-10T08:30:00Z",
+      "fecha_baja": null
+    },
+    {
+      "id": "3",
+      "nombre": "SRV-MONITOR-01",
+      "tipo": "servidor",
+      "direccion_ip": "192.168.10.10",
+      "marca": "Dell",
+      "modelo": "PowerEdge R740",
+      "numero_serie": "SN-DEL-R740-003",
+      "ubicacion": "Data Center - Rack B1 - U20",
+      "estado": "activo",
+      "red_id": 1,
+      "grupo_id": 1,
+      "fecha_creacion": "2026-01-12T09:00:00Z",
+      "fecha_baja": null
+    },
+    {
+      "id": "4",
+      "nombre": "AP-WIFI-PISO1",
+      "tipo": "punto_acceso_wifi",
+      "direccion_ip": "192.168.50.11",
+      "marca": "Ubiquiti",
+      "modelo": "UniFi 6 Pro",
+      "numero_serie": "SN-UBNT-U6P-004",
+      "ubicacion": "Edificio Central - Techo Hall Piso 1",
+      "estado": "activo",
+      "red_id": 5,
+      "grupo_id": 4,
+      "fecha_creacion": "2026-02-01T10:00:00Z",
+      "fecha_baja": null
+    },
+    {
+      "id": "5",
+      "nombre": "SW-ACC-ADM-01",
+      "tipo": "switch",
+      "direccion_ip": "192.168.30.2",
+      "marca": "HP Aruba",
+      "modelo": "Aruba 2930F",
+      "numero_serie": "SN-HPE-2930-005",
+      "ubicacion": "Oficinas Administrativas - Rack C1 - U12",
+      "estado": "en_mantenimiento",
+      "red_id": 3,
+      "grupo_id": 2,
+      "fecha_creacion": "2026-02-15T11:00:00Z",
+      "fecha_baja": null
+    },
+    {
+      "nombre": "SW-TEST-01",
+      "tipo": "router",
+      "direccion_ip": "192.168.10.99",
+      "marca": "Cisco",
+      "modelo": "2960",
+      "numero_serie": null,
+      "ubicacion": "Rack B",
+      "estado": "activo",
+      "red_id": 1,
+      "grupo_id": 4,
+      "fecha_creacion": "2026-11-16T17:39:50.017Z",
+      "fecha_baja": null,
+      "id": "INq1iugNDNk"
+    }
+  ],
+  "redes": [
+    {
+      "id": "1",
+      "nombre": "Red Gestión y Servidores",
+      "direccion_red": "192.168.10.0",
+      "prefijo": 24,
+      "descripcion": "Subred destinada a servidores centrales, almacenamiento y servicios del Data Center",
+      "fecha_creacion": "2026-01-05T08:00:00Z"
+    },
+    {
+      "id": "2",
+      "nombre": "Red Core y Distribución",
+      "direccion_red": "192.168.20.0",
+      "prefijo": 24,
+      "descripcion": "Subred de infraestructura troncal para switches de distribución y routers de borde",
+      "fecha_creacion": "2026-01-05T08:00:00Z"
+    },
+    {
+      "id": "3",
+      "nombre": "Red Oficinas Administrativas",
+      "direccion_red": "192.168.30.0",
+      "prefijo": 24,
+      "descripcion": "Subred de estaciones de trabajo, impresoras de red y equipos de gerencia y finanzas",
+      "fecha_creacion": "2026-01-05T08:00:00Z"
+    },
+    {
+      "id": "4",
+      "nombre": "Red Operaciones y Soporte",
+      "direccion_red": "192.168.40.0",
+      "prefijo": 24,
+      "descripcion": "Subred asignada al laboratorio de redes, estaciones de técnicos e infraestructura TI",
+      "fecha_creacion": "2026-01-05T08:00:00Z"
+    },
+    {
+      "id": "5",
+      "nombre": "Red Wi-Fi Corporativa",
+      "direccion_red": "192.168.50.0",
+      "prefijo": 24,
+      "descripcion": "Subred de puntos de acceso inalámbricos para cobertura de laptops y móviles autorizados",
+      "fecha_creacion": "2026-01-05T08:00:00Z"
+    },
+    {
+      "nombre": "Linux",
+      "direccion_red": "198.45.32.1129",
+      "prefijo": 24,
+      "descripcion": "",
+      "fecha_creacion": "2026-11-16T17:37:08.464Z",
+      "id": "JoBe1GXnjr0"
+    }
+  ],
+  "grupos": [
+    {
+      "id": "1",
+      "nombre": "Data Center Principal",
+      "descripcion": "Sala de servidores y racks de distribución centralizada con control de acceso y clima",
+      "fecha_creacion": "2026-01-05T08:00:00Z"
+    },
+    {
+      "id": "2",
+      "nombre": "Oficinas Administrativas",
+      "descripcion": "Pabellón administrativo: contabilidad, recursos humanos, finanzas y gerencia general",
+      "fecha_creacion": "2026-01-05T08:00:00Z"
+    },
+    {
+      "id": "3",
+      "nombre": "Laboratorio de Redes",
+      "descripcion": "Área de soporte técnico, pruebas de equipamiento y mesa de ayuda",
+      "fecha_creacion": "2026-01-05T08:00:00Z"
+    },
+    {
+      "id": "4",
+      "nombre": "Edificio Central - Piso 1",
+      "descripcion": "Recepción, atención al público, salas de reuniones y pasillos principales",
+      "fecha_creacion": "2026-01-05T08:00:00Z"
+    },
+    {
+      "id": "5",
+      "nombre": "Edificio Central - Piso 2",
+      "descripcion": "Aulas de capacitación técnica, auditorio y laboratorios de cómputo",
+      "fecha_creacion": "2026-01-05T08:00:00Z"
+    }
+  ],
+  "puertos": [
+    {
+      "id": "1",
+      "equipo_id": 1,
+      "nombre": "TenGigabitEthernet0/1/0",
+      "tipo_interfaz": "fibra_optica",
+      "estado": "activo",
+      "fecha_creacion": "2026-01-10T08:00:00Z"
+    },
+    {
+      "id": "2",
+      "equipo_id": 2,
+      "nombre": "TenGigabitEthernet1/1/1",
+      "tipo_interfaz": "fibra_optica",
+      "estado": "activo",
+      "fecha_creacion": "2026-01-10T08:30:00Z"
+    },
+    {
+      "id": "3",
+      "equipo_id": 2,
+      "nombre": "GigabitEthernet1/0/1",
+      "tipo_interfaz": "gigabit_ethernet",
+      "estado": "activo",
+      "fecha_creacion": "2026-01-10T08:30:00Z"
+    },
+    {
+      "id": "4",
+      "equipo_id": 3,
+      "nombre": "eth0",
+      "tipo_interfaz": "gigabit_ethernet",
+      "estado": "activo",
+      "fecha_creacion": "2026-01-12T09:00:00Z"
+    },
+    {
+      "id": "5",
+      "equipo_id": 4,
+      "nombre": "eth0",
+      "tipo_interfaz": "gigabit_ethernet",
+      "estado": "activo",
+      "fecha_creacion": "2026-02-01T10:00:00Z"
+    }
+  ],
+  "conexiones": [
+    {
+      "id": "1",
+      "puerto_origen_id": 1,
+      "puerto_destino_id": 2,
+      "tipo_medio": "fibra",
+      "estado": "activa",
+      "fecha_conexion": "2026-01-15T10:00:00Z",
+      "fecha_desconexion": null
+    },
+    {
+      "id": "2",
+      "puerto_origen_id": 3,
+      "puerto_destino_id": 4,
+      "tipo_medio": "cobre",
+      "estado": "activa",
+      "fecha_conexion": "2026-01-15T11:00:00Z",
+      "fecha_desconexion": null
+    },
+    {
+      "id": "3",
+      "puerto_origen_id": 1,
+      "puerto_destino_id": 4,
+      "tipo_medio": "cobre",
+      "estado": "inactiva",
+      "fecha_conexion": "2026-01-10T08:00:00Z",
+      "fecha_desconexion": "2026-01-15T09:00:00Z"
+    },
+    {
+      "id": "4",
+      "puerto_origen_id": 2,
+      "puerto_destino_id": 5,
+      "tipo_medio": "fibra",
+      "estado": "inactiva",
+      "fecha_conexion": "2026-01-20T10:00:00Z",
+      "fecha_desconexion": "2026-02-01T08:00:00Z"
+    },
+    {
+      "id": "5",
+      "puerto_origen_id": 5,
+      "puerto_destino_id": 3,
+      "tipo_medio": "cobre",
+      "estado": "inactiva",
+      "fecha_conexion": "2026-02-01T12:00:00Z",
+      "fecha_desconexion": "2026-11-16T09:30:00Z"
+    }
+  ],
+  "configuraciones-revision": [
+    {
+      "id": "1",
+      "equipo_id": 1,
+      "frecuencia_minutos": 5,
+      "metodo": "ping",
+      "fallos_consecutivos_aviso": 3,
+      "activa": true,
+      "fecha_creacion": "2026-01-10T09:00:00Z",
+      "fecha_modificacion": null
+    },
+    {
+      "id": "2",
+      "equipo_id": 2,
+      "frecuencia_minutos": 5,
+      "metodo": "ping",
+      "fallos_consecutivos_aviso": 3,
+      "activa": true,
+      "fecha_creacion": "2026-01-10T09:00:00Z",
+      "fecha_modificacion": null
+    },
+    {
+      "id": "3",
+      "equipo_id": 3,
+      "frecuencia_minutos": 2,
+      "metodo": "ping",
+      "fallos_consecutivos_aviso": 2,
+      "activa": true,
+      "fecha_creacion": "2026-01-12T10:00:00Z",
+      "fecha_modificacion": null
+    },
+    {
+      "id": "4",
+      "equipo_id": 4,
+      "frecuencia_minutos": 10,
+      "metodo": "ping",
+      "fallos_consecutivos_aviso": 3,
+      "activa": true,
+      "fecha_creacion": "2026-02-01T11:00:00Z",
+      "fecha_modificacion": null
+    },
+    {
+      "id": "5",
+      "equipo_id": 5,
+      "frecuencia_minutos": 15,
+      "metodo": "ping",
+      "fallos_consecutivos_aviso": 3,
+      "activa": false,
+      "fecha_creacion": "2026-02-15T12:00:00Z",
+      "fecha_modificacion": "2026-11-10T14:00:00Z"
+    }
+  ],
+  "resultados-revision": [
+    {
+      "id": "1",
+      "equipo_id": 1,
+      "fecha_hora": "2026-11-16T09:00:00Z",
+      "respondio": true,
+      "tiempo_respuesta_ms": 1.25,
+      "origen": "automatico",
+      "usuario_id": null,
+      "observacion": null
+    },
+    {
+      "id": "2",
+      "equipo_id": 2,
+      "fecha_hora": "2026-11-16T09:00:00Z",
+      "respondio": true,
+      "tiempo_respuesta_ms": 0.85,
+      "origen": "automatico",
+      "usuario_id": null,
+      "observacion": null
+    },
+    {
+      "id": "3",
+      "equipo_id": 3,
+      "fecha_hora": "2026-11-16T09:02:00Z",
+      "respondio": true,
+      "tiempo_respuesta_ms": 0.45,
+      "origen": "automatico",
+      "usuario_id": null,
+      "observacion": null
+    },
+    {
+      "id": "4",
+      "equipo_id": 4,
+      "fecha_hora": "2026-11-16T09:30:00Z",
+      "respondio": false,
+      "tiempo_respuesta_ms": null,
+      "origen": "automatico",
+      "usuario_id": null,
+      "observacion": null
+    },
+    {
+      "id": "5",
+      "equipo_id": 4,
+      "fecha_hora": "2026-11-16T09:45:00Z",
+      "respondio": false,
+      "tiempo_respuesta_ms": null,
+      "origen": "manual",
+      "usuario_id": 2,
+      "observacion": "Comprobación en sitio con consola técnica conectada a switch; AP sin respuesta."
+    }
+  ],
+  "avisos": [
+    {
+      "id": "1",
+      "equipo_id": 4,
+      "fecha_hora": "2026-11-16T09:30:00Z",
+      "motivo": "3 fallos consecutivos sin respuesta (ping). Se requiere revisión técnica.",
+      "estado": "convertido_en_problema",
+      "comentario_descarte": null,
+      "usuario_gestion_id": 1,
+      "fecha_gestion": "2026-11-16T09:50:00Z"
+    },
+    {
+      "id": "2",
+      "equipo_id": 5,
+      "fecha_hora": "2026-11-10T14:00:00Z",
+      "motivo": "3 fallos consecutivos sin respuesta (ping). Se requiere revisión técnica.",
+      "estado": "descartado",
+      "comentario_descarte": "Equipo ingresó a ventana programada de actualización de firmware de switches.",
+      "usuario_gestion_id": 1,
+      "fecha_gestion": "2026-11-10T14:15:00Z"
+    },
+    {
+      "id": "3",
+      "equipo_id": 1,
+      "fecha_hora": "2026-11-05T08:30:00Z",
+      "motivo": "3 fallos consecutivos sin respuesta (ping). Se requiere revisión técnica.",
+      "estado": "reconocido",
+      "comentario_descarte": null,
+      "usuario_gestion_id": 1,
+      "fecha_gestion": "2026-11-05T08:45:00Z"
+    },
+    {
+      "id": "4",
+      "equipo_id": 2,
+      "fecha_hora": "2026-11-15T18:00:00Z",
+      "motivo": "3 fallos consecutivos sin respuesta (ping). Se requiere revisión técnica.",
+      "estado": "nuevo",
+      "comentario_descarte": null,
+      "usuario_gestion_id": null,
+      "fecha_gestion": null
+    },
+    {
+      "id": "5",
+      "equipo_id": 3,
+      "fecha_hora": "2026-10-20T11:00:00Z",
+      "motivo": "2 fallos consecutivos sin respuesta (ping). Se requiere revisión técnica.",
+      "estado": "descartado",
+      "comentario_descarte": "Falso positivo originado por reinicio de la tarjeta de red tras aplicar parches del kernel.",
+      "usuario_gestion_id": 1,
+      "fecha_gestion": "2026-10-20T11:20:00Z"
+    }
+  ],
+  "problemas": [
+    {
+      "id": "1",
+      "equipo_id": 4,
+      "descripcion": "Pérdida total de conectividad en AP-WIFI-PISO1 tras fallos reiterados de ping",
+      "prioridad": "alta",
+      "estado": "en_reparacion",
+      "origen": "aviso",
+      "aviso_id": 1,
+      "usuario_registro_id": 1,
+      "tecnico_asignado_id": 2,
+      "motivo_reapertura": null,
+      "fecha_creacion": "2026-11-16T09:50:00Z",
+      "fecha_cierre": null
+    },
+    {
+      "id": "2",
+      "equipo_id": 5,
+      "descripcion": "Reinicios esporádicos detectados en switch de acceso de oficinas administrativas",
+      "prioridad": "media",
+      "estado": "asignado",
+      "origen": "manual",
+      "aviso_id": null,
+      "usuario_registro_id": 1,
+      "tecnico_asignado_id": 3,
+      "motivo_reapertura": null,
+      "fecha_creacion": "2026-11-12T10:00:00Z",
+      "fecha_cierre": null
+    },
+    {
+      "id": "3",
+      "equipo_id": 1,
+      "descripcion": "Latencia anormal y degradación en interfaz de fibra TenGigabitEthernet0/1/0",
+      "prioridad": "critica",
+      "estado": "cerrado",
+      "origen": "manual",
+      "aviso_id": null,
+      "usuario_registro_id": 2,
+      "tecnico_asignado_id": 2,
+      "motivo_reapertura": "Reapertura para verificación final de atenuación óptica tras cambio de SFP+",
+      "fecha_creacion": "2026-11-01T08:00:00Z",
+      "fecha_cierre": "2026-11-03T17:00:00Z"
+    },
+    {
+      "id": "4",
+      "equipo_id": 3,
+      "descripcion": "Saturación de partición de logs y lentitud en servicio web de monitoreo",
+      "prioridad": "baja",
+      "estado": "resuelto",
+      "origen": "manual",
+      "aviso_id": null,
+      "usuario_registro_id": 1,
+      "tecnico_asignado_id": 4,
+      "motivo_reapertura": null,
+      "fecha_creacion": "2026-11-14T11:00:00Z",
+      "fecha_cierre": null
+    },
+    {
+      "id": "5",
+      "equipo_id": 2,
+      "descripcion": "Alerta de flapping en puerto GigabitEthernet1/0/24 hacia edificio administrativo",
+      "prioridad": "alta",
+      "estado": "abierto",
+      "origen": "manual",
+      "aviso_id": null,
+      "usuario_registro_id": 1,
+      "tecnico_asignado_id": null,
+      "motivo_reapertura": null,
+      "fecha_creacion": "2026-11-16T10:00:00Z",
+      "fecha_cierre": null
+    }
+  ],
+  "reparaciones": [
+    {
+      "id": "1",
+      "problema_id": 1,
+      "tecnico_id": 2,
+      "fecha_hora_inicio": "2026-11-16T10:00:00Z",
+      "fecha_hora_fin": "2026-11-16T10:45:00Z",
+      "acciones_realizadas": "Inspección de cableado UTP Cat6 en techo falso. Conector RJ45 con pines sulfatados; se reemplazó el conector y se validó alimentación PoE.",
+      "solucionado": false,
+      "fecha_registro": "2026-11-16T10:50:00Z"
+    },
+    {
+      "id": "2",
+      "problema_id": 3,
+      "tecnico_id": 2,
+      "fecha_hora_inicio": "2026-11-02T09:00:00Z",
+      "fecha_hora_fin": "2026-11-02T11:30:00Z",
+      "acciones_realizadas": "Medición de potencia óptica en transceptor SFP+. Se detectó atenuación de -28 dBm. Limpieza de conectores LC.",
+      "solucionado": false,
+      "fecha_registro": "2026-11-02T11:35:00Z"
+    },
+    {
+      "id": "3",
+      "problema_id": 3,
+      "tecnico_id": 2,
+      "fecha_hora_inicio": "2026-11-03T14:00:00Z",
+      "fecha_hora_fin": "2026-11-03T16:30:00Z",
+      "acciones_realizadas": "Reemplazo del módulo óptico 10G SFP+ defectuoso por repuesto Cisco compatible. Potencia restablecida a -12 dBm.",
+      "solucionado": true,
+      "fecha_registro": "2026-11-03T16:45:00Z"
+    },
+    {
+      "id": "4",
+      "problema_id": 4,
+      "tecnico_id": 4,
+      "fecha_hora_inicio": "2026-11-14T12:00:00Z",
+      "fecha_hora_fin": "2026-11-14T13:15:00Z",
+      "acciones_realizadas": "Rotación y purga de logs antiguos en /var/log, reconfiguración de logrotate y reinicio de demonio PostgreSQL.",
+      "solucionado": true,
+      "fecha_registro": "2026-11-14T13:20:00Z"
+    },
+    {
+      "id": "5",
+      "problema_id": 1,
+      "tecnico_id": 2,
+      "fecha_hora_inicio": "2026-11-16T11:00:00Z",
+      "fecha_hora_fin": "2026-11-16T11:40:00Z",
+      "acciones_realizadas": "Sustitución de inyector PoE averiado por nuevo modelo Gigabit 802.3at. Encendido confirmado y ping restablecido.",
+      "solucionado": true,
+      "fecha_registro": "2026-11-16T11:45:00Z"
+    }
+  ],
+  "usuarios": [
+    {
+      "id": "1",
+      "nombre_usuario": "admin",
+      "nombre_completo": "Carlos Mendoza Alva",
+      "correo_electronico": "carlos.mendoza@netmanager.local",
+      "rol_id": 1,
+      "activo": true,
+      "intentos_fallidos": 0,
+      "bloqueado_hasta": null,
+      "ultimo_acceso": "2026-11-16T08:00:00Z",
+      "fecha_creacion": "2026-01-01T08:00:00Z"
+    },
+    {
+      "id": "2",
+      "nombre_usuario": "tecnico1",
+      "nombre_completo": "Jorge Quispe Paredes",
+      "correo_electronico": "jorge.quispe@netmanager.local",
+      "rol_id": 2,
+      "activo": true,
+      "intentos_fallidos": 0,
+      "bloqueado_hasta": null,
+      "ultimo_acceso": "2026-11-16T08:30:00Z",
+      "fecha_creacion": "2026-01-05T09:00:00Z"
+    },
+    {
+      "id": "3",
+      "nombre_usuario": "tecnico2",
+      "nombre_completo": "Ana Flores Huamán",
+      "correo_electronico": "ana.flores@netmanager.local",
+      "rol_id": 2,
+      "activo": true,
+      "intentos_fallidos": 0,
+      "bloqueado_hasta": null,
+      "ultimo_acceso": "2026-11-15T16:45:00Z",
+      "fecha_creacion": "2026-01-10T10:00:00Z"
+    },
+    {
+      "id": "4",
+      "nombre_usuario": "tecnico3",
+      "nombre_completo": "David Ramos Castillo",
+      "correo_electronico": "david.ramos@netmanager.local",
+      "rol_id": 2,
+      "activo": true,
+      "intentos_fallidos": 0,
+      "bloqueado_hasta": null,
+      "ultimo_acceso": "2026-11-14T14:10:00Z",
+      "fecha_creacion": "2026-01-15T11:00:00Z"
+    },
+    {
+      "id": "5",
+      "nombre_usuario": "responsable",
+      "nombre_completo": "Mariana Torres Vega",
+      "correo_electronico": "mariana.torres@netmanager.local",
+      "rol_id": 3,
+      "activo": true,
+      "intentos_fallidos": 0,
+      "bloqueado_hasta": null,
+      "ultimo_acceso": "2026-11-16T09:15:00Z",
+      "fecha_creacion": "2026-01-02T08:30:00Z"
+    }
+  ],
+  "auditoria": [
+    {
+      "id": "1",
+      "fecha_hora": "2026-11-16T08:00:00Z",
+      "usuario_id": 1,
+      "nombre_usuario": "admin",
+      "operacion": "inicio_sesion",
+      "tabla_afectada": "usuario",
+      "registro_afectado_id": 1,
+      "resultado": "exitoso",
+      "direccion_ip": "192.168.40.10",
+      "detalles": "Autenticación exitosa del administrador desde terminal de gestión"
+    },
+    {
+      "id": "2",
+      "fecha_hora": "2026-02-01T10:00:00Z",
+      "usuario_id": 1,
+      "nombre_usuario": "admin",
+      "operacion": "alta",
+      "tabla_afectada": "equipo",
+      "registro_afectado_id": 4,
+      "resultado": "exitoso",
+      "direccion_ip": "192.168.40.10",
+      "detalles": "Alta de equipo AP-WIFI-PISO1 en subred Wi-Fi Corporativa"
+    },
+    {
+      "id": "3",
+      "fecha_hora": "2026-11-16T09:50:00Z",
+      "usuario_id": 1,
+      "nombre_usuario": "admin",
+      "operacion": "cambio_estado",
+      "tabla_afectada": "aviso",
+      "registro_afectado_id": 1,
+      "resultado": "exitoso",
+      "direccion_ip": "192.168.40.10",
+      "detalles": "Aviso 1 convertido en problema 1 y asignado al técnico Jorge Quispe"
+    },
+    {
+      "id": "4",
+      "fecha_hora": "2026-11-16T10:15:00Z",
+      "usuario_id": 5,
+      "nombre_usuario": "responsable",
+      "operacion": "exportacion_reporte",
+      "tabla_afectada": "reporte_inventario",
+      "registro_afectado_id": null,
+      "resultado": "exitoso",
+      "direccion_ip": "192.168.30.50",
+      "detalles": "Generación y exportación de reporte de inventario en formato CSV"
+    },
+    {
+      "id": "5",
+      "fecha_hora": "2026-11-16T10:30:00Z",
+      "usuario_id": null,
+      "nombre_usuario": "intruder_unknown",
+      "operacion": "inicio_sesion",
+      "tabla_afectada": "usuario",
+      "registro_afectado_id": null,
+      "resultado": "fallido",
+      "direccion_ip": "192.168.40.99",
+      "detalles": "Intento de login con credenciales inválidas para usuario inexistente"
+    },
+    {
+      "fecha_hora": "2026-11-16T17:28:42.071Z",
+      "usuario_id": 1,
+      "nombre_usuario": "admin",
+      "operacion": "inicio_sesion",
+      "tabla_afectada": "usuario",
+      "registro_afectado_id": 1,
+      "resultado": "exitoso",
+      "direccion_ip": "127.0.0.1",
+      "detalles": "Inicio de sesión exitoso en prototipo",
+      "id": "XKgTWk4KlIE"
+    },
+    {
+      "fecha_hora": "2026-11-16T17:39:50.067Z",
+      "usuario_id": 1,
+      "nombre_usuario": "admin",
+      "operacion": "alta",
+      "tabla_afectada": "equipo",
+      "registro_afectado_id": "INq1iugNDNk",
+      "resultado": "exitoso",
+      "direccion_ip": "127.0.0.1",
+      "detalles": "Alta de equipo SW-TEST-01 (192.168.10.99)",
+      "id": "9uIbcRRES38"
+    }
+  ],
+  "$schema": "./node_modules/json-server/schema.json"
+}

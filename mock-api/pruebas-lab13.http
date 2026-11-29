@@ -1,0 +1,574 @@
+###############################################################################
+# NetManager - Peticiones de Prueba para REST Client (VS Code / Antigravity)
+# Archivo: mock-api/pruebas.http
+# Servidor Mock: JSON Server (http://localhost:3000)
+# Métodos cubiertos: GET, POST, PATCH y DELETE
+# Convención: Claves en snake_case conforme a API_CONTRATO.md y MODELO_DATOS.md
+###############################################################################
+
+@baseUrl = http://localhost:3000
+@contentType = application/json
+
+# =============================================================================
+# 1. MÓDULO DE EQUIPOS (/equipos) - PROCESO P1
+# =============================================================================
+
+### 1.1 Listar todos los equipos
+GET {{baseUrl}}/equipos HTTP/1.1
+Accept: {{contentType}}
+
+### 1.2 Filtrar equipos por tipo y estado
+GET {{baseUrl}}/equipos?tipo=router&estado=activo HTTP/1.1
+Accept: {{contentType}}
+
+### 1.3 Filtrar equipos por subred (red_id) y área (grupo_id)
+GET {{baseUrl}}/equipos?red_id=2&grupo_id=1 HTTP/1.1
+Accept: {{contentType}}
+
+### 1.4 Paginación y ordenamiento de equipos
+GET {{baseUrl}}/equipos?_page=1&_limit=3&_sort=id&_order=asc HTTP/1.1
+Accept: {{contentType}}
+
+### 1.5 Búsqueda de texto completo en equipos (q=Cisco)
+GET {{baseUrl}}/equipos?q=Cisco HTTP/1.1
+Accept: {{contentType}}
+
+### 1.6 Obtener detalle de un equipo por ID
+GET {{baseUrl}}/equipos/1 HTTP/1.1
+Accept: {{contentType}}
+
+### 1.7 Registrar nuevo equipo (POST)
+POST {{baseUrl}}/equipos HTTP/1.1
+Content-Type: {{contentType}}
+
+{
+  "nombre": "AP-WIFI-PISO2",
+  "tipo": "punto_acceso_wifi",
+  "direccion_ip": "192.168.50.12",
+  "marca": "Ubiquiti",
+  "modelo": "UniFi 6 Pro",
+  "numero_serie": "SN-UBNT-U6P-005",
+  "ubicacion": "Edificio Central - Techo Piso 2",
+  "estado": "activo",
+  "red_id": 5,
+  "grupo_id": 5,
+  "fecha_creacion": "2026-11-16T11:45:00Z",
+  "fecha_baja": null
+}
+
+### 1.8 Baja lógica de un equipo (PATCH)
+PATCH {{baseUrl}}/equipos/1 HTTP/1.1
+Content-Type: {{contentType}}
+
+{
+  "estado": "dado_de_baja",
+  "fecha_baja": "2026-11-16T12:00:00Z"
+}
+
+### 1.9 Modificar ubicación y estado de equipo (PATCH)
+PATCH {{baseUrl}}/equipos/5 HTTP/1.1
+Content-Type: {{contentType}}
+
+{
+  "ubicacion": "Oficinas Administrativas - Rack C1 - U14 (Reubicado)",
+  "estado": "activo"
+}
+
+### 1.10 Eliminar equipo físicamente (DELETE)
+DELETE {{baseUrl}}/equipos/5 HTTP/1.1
+
+
+# =============================================================================
+# 2. MÓDULO DE REDES (/redes) - PROCESO P2
+# =============================================================================
+
+### 2.1 Listar todas las subredes IPv4
+GET {{baseUrl}}/redes HTTP/1.1
+Accept: {{contentType}}
+
+### 2.2 Obtener subred por ID
+GET {{baseUrl}}/redes/1 HTTP/1.1
+Accept: {{contentType}}
+
+### 2.3 Registrar nueva subred IPv4 (POST)
+POST {{baseUrl}}/redes HTTP/1.1
+Content-Type: {{contentType}}
+
+{
+  "nombre": "Red Servidores Backup",
+  "direccion_red": "192.168.60.0",
+  "prefijo": 24,
+  "descripcion": "Segmento aislado para almacenamiento NAS y copias de seguridad",
+  "fecha_creacion": "2026-11-16T12:10:00Z"
+}
+
+### 2.4 Modificar descripción de subred (PATCH)
+PATCH {{baseUrl}}/redes/1 HTTP/1.1
+Content-Type: {{contentType}}
+
+{
+  "descripcion": "Subred actualizada para granja de servidores virtualizados VMware y contenedores"
+}
+
+### 2.5 Eliminar subred sin equipos vinculados (DELETE)
+DELETE {{baseUrl}}/redes/5 HTTP/1.1
+
+
+# =============================================================================
+# 3. MÓDULO DE GRUPOS U OFICINAS (/grupos) - PROCESO P2
+# =============================================================================
+
+### 3.1 Listar todas las áreas / grupos
+GET {{baseUrl}}/grupos HTTP/1.1
+Accept: {{contentType}}
+
+### 3.2 Obtener grupo por ID
+GET {{baseUrl}}/grupos/2 HTTP/1.1
+Accept: {{contentType}}
+
+### 3.3 Registrar nuevo grupo u oficina (POST)
+POST {{baseUrl}}/grupos HTTP/1.1
+Content-Type: {{contentType}}
+
+{
+  "nombre": "Auditorio Principal",
+  "descripcion": "Sala de conferencias y eventos institucionales con enlace inalámbrico",
+  "fecha_creacion": "2026-11-16T12:15:00Z"
+}
+
+### 3.4 Actualizar descripción de grupo (PATCH)
+PATCH {{baseUrl}}/grupos/3 HTTP/1.1
+Content-Type: {{contentType}}
+
+{
+  "descripcion": "Laboratorio de Redes Avanzadas y Ciberseguridad - Sala A"
+}
+
+### 3.5 Eliminar grupo sin equipos (DELETE)
+DELETE {{baseUrl}}/grupos/5 HTTP/1.1
+
+
+# =============================================================================
+# 4. MÓDULO DE PUERTOS (/puertos) - PROCESO P3
+# =============================================================================
+
+### 4.1 Listar todos los puertos
+GET {{baseUrl}}/puertos HTTP/1.1
+Accept: {{contentType}}
+
+### 4.2 Filtrar puertos por equipo (equipo_id)
+GET {{baseUrl}}/puertos?equipo_id=2 HTTP/1.1
+Accept: {{contentType}}
+
+### 4.3 Obtener detalle de un puerto por ID
+GET {{baseUrl}}/puertos/1 HTTP/1.1
+Accept: {{contentType}}
+
+### 4.4 Registrar interfaz de red en equipo (POST)
+POST {{baseUrl}}/puertos HTTP/1.1
+Content-Type: {{contentType}}
+
+{
+  "equipo_id": 1,
+  "nombre": "GigabitEthernet0/0/2",
+  "tipo_interfaz": "gigabit_ethernet",
+  "estado": "activo",
+  "fecha_creacion": "2026-11-16T12:20:00Z"
+}
+
+### 4.5 Modificar estado administrativo del puerto (PATCH)
+PATCH {{baseUrl}}/puertos/3 HTTP/1.1
+Content-Type: {{contentType}}
+
+{
+  "estado": "deshabilitado"
+}
+
+### 4.6 Eliminar puerto no conectado (DELETE)
+DELETE {{baseUrl}}/puertos/5 HTTP/1.1
+
+
+# =============================================================================
+# 5. MÓDULO DE CONEXIONES (/conexiones) - PROCESO P3
+# =============================================================================
+
+### 5.1 Listar todas las conexiones
+GET {{baseUrl}}/conexiones HTTP/1.1
+Accept: {{contentType}}
+
+### 5.2 Filtrar conexiones por estado activa
+GET {{baseUrl}}/conexiones?estado=activa HTTP/1.1
+Accept: {{contentType}}
+
+### 5.3 Obtener detalle de conexión por ID
+GET {{baseUrl}}/conexiones/1 HTTP/1.1
+Accept: {{contentType}}
+
+### 5.4 Registrar nuevo enlace de topología (POST)
+POST {{baseUrl}}/conexiones HTTP/1.1
+Content-Type: {{contentType}}
+
+{
+  "puerto_origen_id": 2,
+  "puerto_destino_id": 5,
+  "tipo_medio": "fibra",
+  "estado": "activa",
+  "fecha_conexion": "2026-11-16T12:25:00Z",
+  "fecha_desconexion": null
+}
+
+### 5.5 Desactivar enlace de conexión (PATCH)
+PATCH {{baseUrl}}/conexiones/1 HTTP/1.1
+Content-Type: {{contentType}}
+
+{
+  "estado": "inactiva",
+  "fecha_desconexion": "2026-11-16T12:30:00Z"
+}
+
+### 5.6 Eliminar registro de conexión (DELETE)
+DELETE {{baseUrl}}/conexiones/4 HTTP/1.1
+
+
+# =============================================================================
+# 6. CONFIGURACIONES DE REVISIÓN (/configuraciones-revision) - PROCESO P4
+# =============================================================================
+
+### 6.1 Listar configuraciones de monitoreo
+GET {{baseUrl}}/configuraciones-revision HTTP/1.1
+Accept: {{contentType}}
+
+### 6.2 Consultar configuración por equipo_id
+GET {{baseUrl}}/configuraciones-revision?equipo_id=1 HTTP/1.1
+Accept: {{contentType}}
+
+### 6.3 Programar revisión periódica para nuevo equipo (POST)
+POST {{baseUrl}}/configuraciones-revision HTTP/1.1
+Content-Type: {{contentType}}
+
+{
+  "equipo_id": 5,
+  "frecuencia_minutos": 5,
+  "metodo": "ping",
+  "fallos_consecutivos_aviso": 3,
+  "activa": true,
+  "fecha_creacion": "2026-11-16T12:35:00Z",
+  "fecha_modificacion": null
+}
+
+### 6.4 Pausar/Reanudar o modificar umbral de sondeo (PATCH)
+PATCH {{baseUrl}}/configuraciones-revision/5 HTTP/1.1
+Content-Type: {{contentType}}
+
+{
+  "frecuencia_minutos": 10,
+  "activa": true,
+  "fecha_modificacion": "2026-11-16T12:40:00Z"
+}
+
+### 6.5 Eliminar configuración de revisión (DELETE)
+DELETE {{baseUrl}}/configuraciones-revision/5 HTTP/1.1
+
+
+# =============================================================================
+# 7. HISTORIAL DE RESULTADOS DE REVISIÓN (/resultados-revision) - PROCESO P5
+# =============================================================================
+
+### 7.1 Listar historial inmutable de verificaciones
+GET {{baseUrl}}/resultados-revision HTTP/1.1
+Accept: {{contentType}}
+
+### 7.2 Filtrar resultados por equipo y fallas (respondio=false)
+GET {{baseUrl}}/resultados-revision?equipo_id=4&respondio=false HTTP/1.1
+Accept: {{contentType}}
+
+### 7.3 Filtrar sondeos manuales ejecutados por técnicos
+GET {{baseUrl}}/resultados-revision?origen=manual HTTP/1.1
+Accept: {{contentType}}
+
+### 7.4 Registrar resultado de revisión manual por técnico (POST)
+POST {{baseUrl}}/resultados-revision HTTP/1.1
+Content-Type: {{contentType}}
+
+{
+  "equipo_id": 2,
+  "fecha_hora": "2026-11-16T12:45:00Z",
+  "respondio": true,
+  "tiempo_respuesta_ms": 0.95,
+  "origen": "manual",
+  "usuario_id": 2,
+  "observacion": "Comprobación presencial post-mantenimiento de fuente redundante: OK."
+}
+
+### 7.5 Actualizar observación de resultado (PATCH)
+PATCH {{baseUrl}}/resultados-revision/5 HTTP/1.1
+Content-Type: {{contentType}}
+
+{
+  "observacion": "Comprobación en sitio con consola técnica conectada a switch; AP sin respuesta. Notificado a jefatura."
+}
+
+### 7.6 Purgar resultado de prueba (DELETE)
+DELETE {{baseUrl}}/resultados-revision/5 HTTP/1.1
+
+
+# =============================================================================
+# 8. BANDEJA DE AVISOS Y ALERTAS (/avisos) - PROCESO P6
+# =============================================================================
+
+### 8.1 Listar todas las alertas de la bandeja
+GET {{baseUrl}}/avisos HTTP/1.1
+Accept: {{contentType}}
+
+### 8.2 Filtrar avisos por estado 'nuevo'
+GET {{baseUrl}}/avisos?estado=nuevo HTTP/1.1
+Accept: {{contentType}}
+
+### 8.3 Registrar nuevo aviso por umbral de fallos alcanzado (POST)
+POST {{baseUrl}}/avisos HTTP/1.1
+Content-Type: {{contentType}}
+
+{
+  "equipo_id": 5,
+  "fecha_hora": "2026-11-16T12:50:00Z",
+  "motivo": "3 fallos consecutivos sin respuesta (ping). Se requiere revisión técnica.",
+  "estado": "nuevo",
+  "comentario_descarte": null,
+  "usuario_gestion_id": null,
+  "fecha_gestion": null
+}
+
+### 8.4 Reconocer aviso por Administrador (PATCH)
+PATCH {{baseUrl}}/avisos/4 HTTP/1.1
+Content-Type: {{contentType}}
+
+{
+  "estado": "reconocido",
+  "usuario_gestion_id": 1,
+  "fecha_gestion": "2026-11-16T12:55:00Z"
+}
+
+### 8.5 Descartar aviso con comentario obligatorio (PATCH)
+PATCH {{baseUrl}}/avisos/4 HTTP/1.1
+Content-Type: {{contentType}}
+
+{
+  "estado": "descartado",
+  "comentario_descarte": "Mantenimiento programado de switch confirmado con el área de TI.",
+  "usuario_gestion_id": 1,
+  "fecha_gestion": "2026-11-16T13:00:00Z"
+}
+
+### 8.6 Eliminar aviso descartado (DELETE)
+DELETE {{baseUrl}}/avisos/5 HTTP/1.1
+
+
+# =============================================================================
+# 9. GESTIÓN DE PROBLEMAS E INCIDENCIAS (/problemas) - PROCESO P7
+# =============================================================================
+
+### 9.1 Listar todos los problemas técnicos
+GET {{baseUrl}}/problemas HTTP/1.1
+Accept: {{contentType}}
+
+### 9.2 Filtrar problemas por estado y prioridad
+GET {{baseUrl}}/problemas?estado=asignado&prioridad=alta HTTP/1.1
+Accept: {{contentType}}
+
+### 9.3 Filtrar problemas asignados a un técnico (tecnico_asignado_id=2)
+GET {{baseUrl}}/problemas?tecnico_asignado_id=2 HTTP/1.1
+Accept: {{contentType}}
+
+### 9.4 Registrar problema manual (POST)
+POST {{baseUrl}}/problemas HTTP/1.1
+Content-Type: {{contentType}}
+
+{
+  "equipo_id": 1,
+  "descripcion": "Pérdida esporádica de paquetes en interfaz de distribución TenGigabitEthernet0/1/0",
+  "prioridad": "alta",
+  "estado": "abierto",
+  "origen": "manual",
+  "aviso_id": null,
+  "usuario_registro_id": 1,
+  "tecnico_asignado_id": null,
+  "motivo_reapertura": null,
+  "fecha_creacion": "2026-11-16T13:05:00Z",
+  "fecha_cierre": null
+}
+
+### 9.5 Asignar técnico a problema (PATCH)
+PATCH {{baseUrl}}/problemas/5 HTTP/1.1
+Content-Type: {{contentType}}
+
+{
+  "estado": "asignado",
+  "tecnico_asignado_id": 2
+}
+
+### 9.6 Resolver problema con reparaciones concluidas (PATCH)
+PATCH {{baseUrl}}/problemas/1 HTTP/1.1
+Content-Type: {{contentType}}
+
+{
+  "estado": "resuelto"
+}
+
+### 9.7 Cerrar problema resuelto (PATCH)
+PATCH {{baseUrl}}/problemas/4 HTTP/1.1
+Content-Type: {{contentType}}
+
+{
+  "estado": "cerrado",
+  "fecha_cierre": "2026-11-16T13:10:00Z"
+}
+
+### 9.8 Reabrir problema cerrado con motivo (PATCH)
+PATCH {{baseUrl}}/problemas/3 HTTP/1.1
+Content-Type: {{contentType}}
+
+{
+  "estado": "abierto",
+  "motivo_reapertura": "Persiste intermitencia en horas punta según reporte de usuarios",
+  "fecha_cierre": null
+}
+
+### 9.9 Eliminar problema erróneo (DELETE)
+DELETE {{baseUrl}}/problemas/5 HTTP/1.1
+
+
+# =============================================================================
+# 10. REPARACIONES E INTERVENCIONES (/reparaciones) - PROCESO P7
+# =============================================================================
+
+### 10.1 Listar todas las reparaciones técnicas
+GET {{baseUrl}}/reparaciones HTTP/1.1
+Accept: {{contentType}}
+
+### 10.2 Filtrar reparaciones por problema (problema_id=1)
+GET {{baseUrl}}/reparaciones?problema_id=1 HTTP/1.1
+Accept: {{contentType}}
+
+### 10.3 Registrar informe de intervención técnica (POST)
+POST {{baseUrl}}/reparaciones HTTP/1.1
+Content-Type: {{contentType}}
+
+{
+  "problema_id": 1,
+  "tecnico_id": 2,
+  "fecha_hora_inicio": "2026-11-16T13:15:00Z",
+  "fecha_hora_fin": "2026-11-16T13:50:00Z",
+  "acciones_realizadas": "Configuración de perfil PoE en puerto de switch y actualización de firmware en AP UniFi.",
+  "solucionado": true,
+  "fecha_registro": "2026-11-16T13:55:00Z"
+}
+
+### 10.4 Actualizar acciones realizadas de reparación (PATCH)
+PATCH {{baseUrl}}/reparaciones/1 HTTP/1.1
+Content-Type: {{contentType}}
+
+{
+  "acciones_realizadas": "Inspección de cableado UTP Cat6 en techo falso. Reemplazo de conector RJ45 y certificación con Fluke LinkIQ.",
+  "solucionado": false
+}
+
+### 10.5 Eliminar intervención técnica (DELETE)
+DELETE {{baseUrl}}/reparaciones/5 HTTP/1.1
+
+
+# =============================================================================
+# 11. GESTIÓN DE USUARIOS (/usuarios) - ADMINISTRACIÓN
+# =============================================================================
+
+### 11.1 Listar usuarios del sistema (sin password_hash)
+GET {{baseUrl}}/usuarios HTTP/1.1
+Accept: {{contentType}}
+
+### 11.2 Filtrar usuarios por rol (rol_id=2 -> técnicos)
+GET {{baseUrl}}/usuarios?rol_id=2 HTTP/1.1
+Accept: {{contentType}}
+
+### 11.3 Obtener detalle de usuario por ID
+GET {{baseUrl}}/usuarios/1 HTTP/1.1
+Accept: {{contentType}}
+
+### 11.4 Registrar nuevo usuario operador (POST)
+POST {{baseUrl}}/usuarios HTTP/1.1
+Content-Type: {{contentType}}
+
+{
+  "nombre_usuario": "tecnico4",
+  "nombre_completo": "Elena Morales Castro",
+  "correo_electronico": "elena.morales@netmanager.local",
+  "rol_id": 2,
+  "activo": true,
+  "intentos_fallidos": 0,
+  "bloqueado_hasta": null,
+  "ultimo_acceso": null,
+  "fecha_creacion": "2026-11-16T14:00:00Z"
+}
+
+### 11.5 Habilitar / Deshabilitar cuenta de usuario (PATCH)
+PATCH {{baseUrl}}/usuarios/4 HTTP/1.1
+Content-Type: {{contentType}}
+
+{
+  "activo": false
+}
+
+### 11.6 Desbloquear usuario y resetear intentos fallidos (PATCH)
+PATCH {{baseUrl}}/usuarios/2 HTTP/1.1
+Content-Type: {{contentType}}
+
+{
+  "activo": true,
+  "intentos_fallidos": 0,
+  "bloqueado_hasta": null
+}
+
+### 11.7 Eliminar cuenta de usuario (DELETE)
+DELETE {{baseUrl}}/usuarios/5 HTTP/1.1
+
+
+# =============================================================================
+# 12. BITÁCORA DE AUDITORÍA (/auditoria) - TRAZABILIDAD
+# =============================================================================
+
+### 12.1 Listar bitácora de eventos del sistema
+GET {{baseUrl}}/auditoria HTTP/1.1
+Accept: {{contentType}}
+
+### 12.2 Filtrar eventos por operación crítica (inicio_sesion, alta, cambio_estado)
+GET {{baseUrl}}/auditoria?operacion=inicio_sesion HTTP/1.1
+Accept: {{contentType}}
+
+### 12.3 Filtrar eventos con fallos de autenticación (resultado=fallido)
+GET {{baseUrl}}/auditoria?resultado=fallido HTTP/1.1
+Accept: {{contentType}}
+
+### 12.4 Registrar evento de auditoría del sistema (POST)
+POST {{baseUrl}}/auditoria HTTP/1.1
+Content-Type: {{contentType}}
+
+{
+  "fecha_hora": "2026-11-16T14:05:00Z",
+  "usuario_id": 1,
+  "nombre_usuario": "admin",
+  "operacion": "baja_logica",
+  "tabla_afectada": "equipo",
+  "registro_afectado_id": 1,
+  "resultado": "exitoso",
+  "direccion_ip": "192.168.40.10",
+  "detalles": "Baja lógica de RTR-CORE-01 efectuada por sustitución de hardware"
+}
+
+### 12.5 Actualizar metadatos de evento forense (PATCH)
+PATCH {{baseUrl}}/auditoria/1 HTTP/1.1
+Content-Type: {{contentType}}
+
+{
+  "detalles": "Autenticación exitosa del administrador desde terminal de gestión (consola segura)"
+}
+
+### 12.6 Purgar evento de prueba en auditoría (DELETE)
+DELETE {{baseUrl}}/auditoria/5 HTTP/1.1
