@@ -14,7 +14,7 @@ CREATE TABLE IF NOT EXISTS usuario (
 CREATE TABLE IF NOT EXISTS red (
  id BIGSERIAL PRIMARY KEY, nombre VARCHAR(120) NOT NULL UNIQUE, direccion_red INET NOT NULL UNIQUE,
  prefijo SMALLINT NOT NULL CHECK(prefijo BETWEEN 8 AND 30), descripcion TEXT, fecha_creacion TIMESTAMPTZ NOT NULL DEFAULT NOW(),
- CHECK family(direccion_red)=4
+ CHECK (family(direccion_red)=4)
 );
 CREATE TABLE IF NOT EXISTS grupo (
  id BIGSERIAL PRIMARY KEY, nombre VARCHAR(120) NOT NULL UNIQUE, descripcion TEXT, fecha_creacion TIMESTAMPTZ NOT NULL DEFAULT NOW()
@@ -63,7 +63,7 @@ CREATE TABLE IF NOT EXISTS resultado_revision (
 CREATE TABLE IF NOT EXISTS aviso (
  id BIGSERIAL PRIMARY KEY, equipo_id BIGINT NOT NULL REFERENCES equipo(id) ON DELETE RESTRICT,
  fecha_hora TIMESTAMPTZ NOT NULL DEFAULT NOW(), motivo TEXT NOT NULL,
- estado VARCHAR(30) NOT NULL CHECK(estado IN ('nuevo','reconocido','convertido_en_problema','descartado')),
+ estado VARCHAR(30) NOT NULL CHECK(estado IN ('nuevo','reconocido','resuelto','convertido_en_problema','descartado')),
  comentario_descarte TEXT, usuario_gestion_id BIGINT REFERENCES usuario(id) ON DELETE RESTRICT, fecha_gestion TIMESTAMPTZ,
  CHECK(estado<>'descartado' OR NULLIF(BTRIM(comentario_descarte),'') IS NOT NULL)
 );

@@ -85,6 +85,14 @@ router.post('/results', async (req, res, next) => {
             WHERE NOT EXISTS (SELECT 1 FROM aviso WHERE equipo_id=$1 AND estado IN ('nuevo','reconocido'))
           `, [equipoId, `${n.rows[0].total} fallos consecutivos sin respuesta desde el agente local. Se requiere revisión técnica.`]);
         }
+      } else {
+        await client.query(`
+          UPDATE aviso
+          SET estado='resuelto', fecha_gestion=NOW()
+          WHERE equipo_id=$1
+            AND estado IN ('nuevo','reconocido')
+            AND motivo LIKE '%fallos consecutivos sin respuesta desde el agente local%'
+        `, [equipoId]);
       }
     }
     await client.query('COMMIT');

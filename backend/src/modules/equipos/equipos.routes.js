@@ -54,7 +54,7 @@ router.put('/:id',authorize('administrador'),async(req,res,next)=>{
     const errors=validateEquipo(req.body||{}); if(errors.length) throw new AppError(400,'VALIDACION_FALLIDA','Revise los campos obligatorios y sus formatos.',errors);
     const d=req.body; await client.query('BEGIN'); await validateRelations(client,d);
     const updated=await client.query(`UPDATE equipo SET nombre=$1,tipo=$2,direccion_ip=$3,direccion_mac=$4,marca=$5,modelo=$6,numero_serie=$7,ubicacion=$8,estado=$9,red_id=$10,grupo_id=$11,
-      fecha_baja=CASE WHEN $9='dado_de_baja' THEN COALESCE(fecha_baja,NOW()) ELSE NULL END WHERE id=$12 RETURNING *`,[d.nombre.trim(),d.tipo,d.direccion_ip,d.direccion_mac||null,d.marca.trim(),d.modelo.trim(),d.numero_serie||null,d.ubicacion.trim(),d.estado,Number(d.red_id),Number(d.grupo_id),req.params.id]);
+      fecha_baja=CASE WHEN $9::varchar='dado_de_baja' THEN COALESCE(fecha_baja,NOW()) ELSE NULL END WHERE id=$12 RETURNING *`,[d.nombre.trim(),d.tipo,d.direccion_ip,d.direccion_mac||null,d.marca.trim(),d.modelo.trim(),d.numero_serie||null,d.ubicacion.trim(),d.estado,Number(d.red_id),Number(d.grupo_id),req.params.id]);
     if(!updated.rowCount) throw new AppError(404,'RECURSO_NO_ENCONTRADO','No se encontró el equipo solicitado.');
     if (['en_mantenimiento','dado_de_baja'].includes(d.estado)) await client.query('UPDATE configuracion_revision SET activa=FALSE,fecha_modificacion=NOW() WHERE equipo_id=$1',[req.params.id]);
     await writeAudit(client,{usuarioId:req.user.id,operacion:'modificacion',tablaAfectada:'equipo',registroId:updated.rows[0].id,direccionIp:req.ip,detalles:`Modificación de equipo ${updated.rows[0].nombre}`});
